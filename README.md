@@ -1,35 +1,46 @@
 # AVALIVE
 
-A training and planning tool for medical representatives in Tunisia. They practice a visit with an avatar of a doctor, then plan the real visits of the day.
+A platform for medical representatives in Tunisia. They practice a visit with a talking avatar, get a detailed evaluation, see which products to work on, and follow the best route for the day.
 
-![Practicing a visit with the avatar of a doctor](docs/screenshots/practice.png)
+![Training room: the avatar, the camera of the representative and the conversation](docs/screenshots/training.png)
 
-## Try it
+**Made with** React, Three.js, Tailwind CSS, FastAPI, MySQL, Llama 3.1, Whisper, MuseTalk, MediaPipe, ChromaDB and OR-Tools.
 
-Download the repository and open `demo/index.html` in a browser. There is nothing to install. The doctor, the product and the route are invented.
+## The app
 
-![Five visits placed on one route](docs/screenshots/route.png)
-
-## Goals
-
-| Goal | What it brings |
+| | |
 |---|---|
-| Training with an avatar | Practice, with a score for being clear, accurate and a good listener |
-| Product presentation | Know which product lines are hard to explain |
-| Recommendations | Suggest products from past data |
-| Visit planning | Shorter routes that respect opening hours |
+| ![Evaluation of a session](docs/screenshots/evaluation.png) | ![Suggested products](docs/screenshots/products.png) |
+| **Evaluation:** a score for attention, confidence, posture and fluency, with what to improve | **Products:** suggestions based on how the last sessions went |
+| ![Route of the day on a map](docs/screenshots/route.png) | ![Presentation room for a doctor](docs/screenshots/presentation.png) |
+| **Route:** visits in order, with traffic and weather | **Presentation room:** a doctor talks with the avatar about a product |
 
-## What is in this repository
+![Administration dashboard](docs/screenshots/admin.png)
 
-| Path | What it is |
-|---|---|
-| `PI_main.ipynb` | Study and cleaning of the medicine, pharmacy and product data |
-| `ARCHITECTURE.md`, `docs/` | How the parts fit together |
-| `dso1/`, `dso2/`, `shared/` | The structure prepared for the code |
-| `demo/` | The demo page |
+**Administration:** representatives, doctors, pharmacies, products and statistics in one place.
 
-The code of the avatar and the planner is not in this repository. The demo page shows how they are meant to work.
+*Faces and names of real people are blurred in these pictures.*
+
+## Four parts
+
+| Part | What it does | How |
+|---|---|---|
+| Training | A live conversation with an avatar, then an evaluation | Whisper for speech, Llama 3.1 for the dialogue, MuseTalk for the lips, MediaPipe and emotion models for body and face |
+| Presentation | An avatar that presents the products to a doctor and answers questions | Llama 3.1 with a product knowledge base in ChromaDB |
+| Recommendation | Products suited to each representative | Session results and product data |
+| Visit planning | Best order of the visits, in person or online | OR-Tools for the route, TomTom for traffic, Open-Meteo for weather, a random forest for the type of visit |
+
+## Architecture
+
+![From microphone, camera and data to the report, the products and the visit plan](docs/screenshots/architecture.png)
+
+## Where the code is
+
+- **This branch** holds the first data study (`PI_main.ipynb`) and the project structure.
+- **The full application** is in the team repository, on the [`avatarintegrationlive`](https://github.com/Amzilynn/ESPRIT-PI-4DS10-25-26-Co_Win/tree/avatarintegrationlive) branch. Its [`GETTING_STARTED.md`](https://github.com/Amzilynn/ESPRIT-PI-4DS10-25-26-Co_Win/blob/avatarintegrationlive/GETTING_STARTED.md) explains how to run it.
 
 ## Team
 
-Eya Guirat, Amal El Jazi, Samar Touil, Ines Moalla, Aziz Jeribi and Rayen Kaddechi. PIDS project, 4DS10, ESPRIT, 2025 to 2026.
+Eya Guirat, Amal El Jazi, Samar Touil, Ines Moalla, Aziz Jeribi and Rayen Kaddechi.
+
+PIDS project, 4DS10, ESPRIT School of Engineering, 2025 to 2026.
