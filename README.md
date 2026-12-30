@@ -1,6 +1,6 @@
 # AVALIVE
 
-A platform for medical representatives in Tunisia, with four objectives: analyse their training with a talking avatar, find how to present the products better, recommend medical products, and schedule their visits.
+A platform for medical representatives, with four objectives: analyse their training with a talking avatar, find how to present the products better, recommend medical products, and schedule their visits.
 
 ![Training room: the avatar, the camera of the representative and the conversation](docs/screenshots/training.png)
 
