@@ -1,6 +1,6 @@
 # AVALIVE
 
-A platform for medical representatives in Tunisia. They practice a visit with a talking avatar, get a detailed evaluation, see which products to work on, and follow the best route for the day.
+A platform for medical representatives in Tunisia, with four objectives: analyse their training with a talking avatar, find how to present the products better, recommend medical products, and schedule their visits.
 
 ![Training room: the avatar, the camera of the representative and the conversation](docs/screenshots/training.png)
 
@@ -21,14 +21,14 @@ A platform for medical representatives in Tunisia. They practice a visit with a 
 
 *Faces and names of real people are blurred in these pictures.*
 
-## Four parts
+## Four objectives
 
-| Part | What it does | How |
+| Objective | What it does | How |
 |---|---|---|
-| Training | A live conversation with an avatar, then an evaluation | Whisper for speech, Llama 3.1 for the dialogue, MuseTalk for the lips, MediaPipe and emotion models for body and face |
-| Presentation | An avatar that presents the products to a doctor and answers questions | Llama 3.1 with a product knowledge base in ChromaDB |
-| Recommendation | Products suited to each representative | Session results and product data |
-| Visit planning | Best order of the visits, in person or online | OR-Tools for the route, TomTom for traffic, Open-Meteo for weather, a random forest for the type of visit |
+| 1. Avatar training analysis | A live conversation with an avatar, then data on how the representative performs and how effective the training is | Whisper for speech, Llama 3.1 for the dialogue, MuseTalk for the lips, MediaPipe and emotion models for body and face |
+| 2. Product presentation optimization | Statistics that identify treatment lines and product complexity, for better marketing. An avatar also presents the products to a doctor and answers questions | Data study of the medicines, Llama 3.1 with a product knowledge base in ChromaDB |
+| 3. Recommendation engine | Medical products recommended from historical data | Session results and product data |
+| 4. Visit scheduling optimization | Geospatial and temporal analysis, to make the most of each day of visits, in person or online | OR-Tools for the route, TomTom for traffic, Open-Meteo for weather, a random forest for the type of visit |
 
 ## Architecture
 
